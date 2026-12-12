@@ -5,10 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="People Directory" Height="450" Width="800">
     <Grid>
         <Button Content="Read" HorizontalAlignment="Left" Margin="132,178,0,0" VerticalAlignment="Top" Width="117" Height="63" Click="ReadButton_Click"/>
-        <Button Content="Write" HorizontalAlignment="Left" Margin="561,178,0,0" VerticalAlignment="Top" Width="122" Height="63" Click="WriteButton_Click_1"/>
+        <Button Content="Write" HorizontalAlignment="Left" Margin="561,178,0,0" VerticalAlignment="Top" Width="122" Height="63" Click="WriteButton_Click"/>
 
     </Grid>
 </Window>

@@ -5,10 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF"
         mc:Ignorable="d"
-        Title="WriteWindow" Height="450" Width="800">
+        Title="Add a Person" Height="450" Width="800">
     <Grid>
-        <Label Content="FirstName&#xD;&#xA;" HorizontalAlignment="Left" Margin="82,115,0,0" VerticalAlignment="Top" Height="40" Width="75"/>
-        <Label Content="LastName&#xA;" HorizontalAlignment="Left" Margin="82,155,0,0" VerticalAlignment="Top" Height="40" Width="75"/>
+        <Label Content="First name" HorizontalAlignment="Left" Margin="82,115,0,0" VerticalAlignment="Top" Height="40" Width="75"/>
+        <Label Content="Last name" HorizontalAlignment="Left" Margin="82,155,0,0" VerticalAlignment="Top" Height="40" Width="75"/>
         <TextBox Name="FirstName" HorizontalAlignment="Left" Height="23" Margin="229,115,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" Background="White"/>
         <TextBox Name="LastName" HorizontalAlignment="Left" Height="23" Margin="229,155,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" Background="White"/>
         <Button Name="SaveButton" Content="Save" HorizontalAlignment="Left" Margin="82,195,0,0" VerticalAlignment="Top" Width="75" Click="SaveButton_Click"/>

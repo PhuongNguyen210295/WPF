@@ -1,24 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace WPF
 {
-    /// <summary>
-    /// Interaction logic for WriteWindow.xaml
-    /// </summary>
+    /// <summary>Form for adding a person to the database.</summary>
     public partial class WriteWindow : Window
     {
+        private const int MaxNameLength = 50; // matches the nvarchar(50) columns
 
         public WriteWindow()
         {
@@ -27,16 +16,39 @@ namespace WPF
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            NABAEntities4 db = new NABAEntities4();
-            Person obj = new Person();
-            obj.Id = Convert.ToInt32(db.People.Count());
-            obj.Firstname = FirstName.Text;
-            obj.Lastname = LastName.Text;
+            string firstName = FirstName.Text.Trim();
+            string lastName = LastName.Text.Trim();
 
-            db.People.Add(obj);
-            db.SaveChanges();
-            this.Close();
+            if (firstName.Length == 0 || lastName.Length == 0)
+            {
+                MessageBox.Show("Please enter both a first and a last name.", "Missing name",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (firstName.Length > MaxNameLength || lastName.Length > MaxNameLength)
+            {
+                MessageBox.Show($"Names can be at most {MaxNameLength} characters.", "Name too long",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
+            try
+            {
+                using (var db = new NABAEntities4())
+                {
+                    // Next free id: one more than the largest existing id (0 when the table is empty).
+                    // Using Count() instead would reuse an id after a row is deleted.
+                    int nextId = (db.People.Max(p => (int?)p.Id) ?? -1) + 1;
+                    db.People.Add(new Person { Id = nextId, Firstname = firstName, Lastname = lastName });
+                    db.SaveChanges();
+                }
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("The person could not be saved:\n" + ex.Message, "Save failed",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
